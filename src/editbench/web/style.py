@@ -1,8 +1,15 @@
 CSS = """
 .gradio-container {
-    max-width: 1536px !important;
+    width: 100% !important;
+    max-width: 1920px !important;
     margin: 0 auto !important;
-    padding: 16px clamp(16px, 3vw, 48px) 26px !important;
+    padding: 14px clamp(12px, 2vw, 32px) 26px !important;
+}
+.gradio-container .main.app {
+    width: 100% !important;
+    max-width: 1920px !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 #lab-header { display: flex; align-items: flex-end; justify-content: space-between;
     gap: 16px; padding: 2px 0 11px; border-bottom: 1px solid var(--border-color-primary); }
@@ -10,16 +17,16 @@ CSS = """
     line-height: 1.05; font-weight: 750; letter-spacing: -.055em; }
 #lab-header p { margin: 8px 0 0; color: var(--body-text-color-subdued); }
 #lab-header a { color: var(--body-text-color); font-weight: 650; text-underline-offset: .28em; }
-#edit-selectors, #dataset-location { gap: 10px; }
+#edit-selectors, #dataset-location { gap: 14px; }
 #dataset-location { align-items: flex-end; }
 #load-dataset { min-height: 40px; }
 #dataset-status p { margin: 0; }
-#workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(265px, 350px);
-    align-items: start; gap: 14px; }
-#source-and-prompts { align-items: flex-start; gap: 14px; }
+#workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+    align-items: start; gap: 18px; }
+#source-and-prompts { align-items: flex-start; gap: 18px; }
 .lab-card {
     border: 1px solid var(--border-color-primary); border-radius: 14px;
-    background: var(--block-background-fill); padding: 15px;
+    background: var(--block-background-fill); padding: 18px;
     box-shadow: 0 2px 8px rgb(42 35 28 / .045);
 }
 .panel-heading h2 { margin: 0 !important; font-size: 18px !important; letter-spacing: -.023em; }
@@ -32,8 +39,8 @@ CSS = """
 #active-preset, #parameters .parameter-group, #source-and-prompts #blend-words { display: none; }
 #seed { max-width: 155px; }
 .field-row > .form {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch;
-    min-width: 0 !important; gap: 7px; background: transparent; border: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); align-items: stretch;
+    min-width: 0 !important; gap: 10px; background: transparent; border: 0;
 }
 .parameter-slider {
     min-width: 0 !important; border: 1px solid var(--block-border-color); border-radius: 8px;
@@ -57,19 +64,27 @@ CSS = """
 #run-details details { margin: 12px 0 0; }
 #run-details summary { cursor: pointer; font-size: .87rem; font-weight: 650; }
 #run-details code { font-variant-numeric: tabular-nums; }
-#examples { gap: 8px; }
+#examples { gap: 12px; }
 #examples h2 { margin: 0; font-size: 18px; letter-spacing: -.023em; }
-#examples-gallery { border-radius: 10px; overflow: hidden; }
+#examples-gallery { border-radius: 10px; overflow: hidden; background: var(--background-fill-secondary); }
+#examples-gallery .caption-label { font-size: 13px; padding: 8px 10px; }
+@media (max-width: 1100px) {
+    #examples-gallery, #examples-gallery .grid-wrap { height: auto !important; min-height: 260px; }
+    #examples-gallery .grid-container { --grid-cols: 3 !important; --grid-rows: 2 !important; }
+}
 @media (max-width: 920px) {
     #workspace { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-    .gradio-container { padding-top: 16px !important; }
-    .lab-card { padding: 11px; }
-    #workspace, #source-and-prompts { gap: 10px; }
+    .gradio-container { padding-top: 12px !important; }
+    .lab-card { padding: 12px; }
+    #workspace, #source-and-prompts { gap: 12px; }
+    #source-and-prompts { flex-direction: column; }
+    #source-preview, #source-and-prompts > .form { width: 100%; }
     .field-row > .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #examples-gallery .grid-container { --grid-cols: 2 !important; --grid-rows: 3 !important; }
 }
-@media (max-width: 370px) {
+@media (max-width: 520px) {
     .field-row > .form { grid-template-columns: minmax(0, 1fr); }
 }
 """
