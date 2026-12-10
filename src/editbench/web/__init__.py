@@ -156,15 +156,25 @@ def build_lab(configs, examples=(), dataset_roots=None):
 
     fields = []
 
-    def edit_preset(name, image, source, target, seed, blend_words, progress=gr.Progress()):
+    def edit_preset(
+        name, image, source, target, seed, blend_words, progress=gr.Progress()  # noqa: B008
+    ):
         return generate(name, image, source, target, seed, blend_words, {}, {}, progress)
 
     def edit_experiment(
-        name, image, source, target, seed, blend_words, conditions, progress=gr.Progress(), *values
+        name,
+        image,
+        source,
+        target,
+        seed,
+        blend_words,
+        conditions,
+        progress=gr.Progress(),  # noqa: B008
+        *values,
     ):
         overrides = {
             key: value
-            for (preset, key, initial, _), value in zip(fields, values)
+            for (preset, key, initial, _), value in zip(fields, values, strict=False)
             if preset == name and value != initial
         }
         return generate(name, image, source, target, seed, blend_words, conditions, overrides, progress)

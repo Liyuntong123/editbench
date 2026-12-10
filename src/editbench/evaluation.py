@@ -171,10 +171,9 @@ def score_run(directory, config, evaluator=None):
         for index, (sample, row, signature) in enumerate(pending, start=1):
             result = {"output_signature": signature}
             try:
-                with (
-                    Image.open(sample["image"]) as source,
-                    Image.open(directory / row["image"]) as edited,
-                ):
+                with Image.open(sample["image"]) as source, Image.open(
+                    directory / row["image"]
+                ) as edited:
                     result["metrics"] = evaluator(
                         sample,
                         source.convert("RGB"),

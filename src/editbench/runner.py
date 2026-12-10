@@ -2,6 +2,7 @@ import fcntl
 import os
 import subprocess
 import sys
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -9,12 +10,30 @@ from .datasets import dataset_digest, digest, file_digest, read_json
 from .storage import git_state, write_image, write_json
 
 
+def _plugin_state(plugin):
+    if not plugin:
+        return None
+    try:
+        spec = find_spec(plugin)
+    except (ImportError, AttributeError):
+        spec = None
+    if spec is None or not spec.origin or not spec.origin.endswith(".py"):
+        return None
+    return {"module": plugin, "sha256": file_digest(spec.origin)}
+
+
 def _source_state(config):
     source = Path(__file__).resolve().parent
     checkout = Path(config["upstream"]) if "upstream" in config else None
-    files = {path.name: file_digest(path) for path in source.glob("*.py")}
+    files = {
+        path.relative_to(source).as_posix(): file_digest(path)
+        for path in sorted(source.rglob("*.py"))
+    }
     upstream_files = (
-        {path.name: file_digest(path) for path in checkout.glob("*.py")}
+        {
+            path.relative_to(checkout).as_posix(): file_digest(path)
+            for path in sorted(checkout.rglob("*.py"))
+        }
         if checkout
         else {}
     )
@@ -30,6 +49,7 @@ def _source_state(config):
             {"framework": files, "upstream": upstream_files}
         ),
         "upstream": git_state(checkout),
+        "plugin": _plugin_state(config.get("plugin")),
         "checkpoint_config_sha256": digest(configs) if configs else None,
     }
 
@@ -39,14 +59,26 @@ def read_results(directory, samples):
     records = {}
     for index, sample in enumerate(samples):
         record_path = directory / "records" / f"{index:06d}.json"
-        row = read_json(record_path) if record_path.exists() else {"status": "pending"}
-        if row["status"] == "ok":
-            image_hash = file_digest(directory / row["image"])
-            if not image_hash or image_hash != row.get("image_sha256"):
-                row = {
-                    "status": "failed",
-                    "error": "Output image is missing or has changed",
-                }
+        try:
+            row = read_json(record_path) if record_path.exists() else {"status": "pending"}
+            if not isinstance(row, dict) or row.get("status") not in {
+                "pending",
+                "ok",
+                "failed",
+                "skipped",
+            }:
+                raise ValueError("invalid status")
+            if row["status"] == "ok":
+                if not isinstance(row.get("image"), str):
+                    raise ValueError("missing image path")
+                image_hash = file_digest(directory / row["image"])
+                if not image_hash or image_hash != row.get("image_sha256"):
+                    row = {
+                        "status": "failed",
+                        "error": "Output image is missing or has changed",
+                    }
+        except (OSError, TypeError, ValueError) as error:
+            row = {"status": "failed", "error": f"Invalid result record: {error}"}
         records[sample["id"]] = row
     return records
 

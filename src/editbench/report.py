@@ -84,11 +84,21 @@ def compare_runs(directories, output):
             results[sample["id"]]["status"] == "ok" for _, _, _, results, _ in loaded
         )
     ]
+    scored = [
+        sample["id"]
+        for sample in sample_list
+        if score_names
+        and all(
+            all(key in results[sample["id"]] for key in score_names)
+            for _, _, _, results, _ in loaded
+        )
+    ]
     categories = sorted({sample["category"] for sample in sample_list})
     summary = {
         "dataset": dataset,
         "evaluation": protocols[0] if protocols else None,
         "common_success": len(paired),
+        "common_scored": len(scored),
         "runs": {},
     }
     csv_file = io.StringIO(newline="")
@@ -117,12 +127,13 @@ def compare_runs(directories, output):
         url = _as_url(path, output)
         return f'<a href="{url}"><img src="{url}" alt="{cell(alt)}" loading="lazy"></a>'
 
-    for name, (directory, manifest, _, results, _) in zip(names, loaded):
+    for name, (directory, manifest, _, results, _) in zip(names, loaded, strict=True):
         summary["runs"][name] = {
             "run_config": manifest["config"],
             "source": manifest["source"],
             "overall": _aggregate(list(results.values()), keys),
             "common_success": _aggregate([results[key] for key in paired], keys),
+            "common_scored": _aggregate([results[key] for key in scored], keys),
             "by_category": {
                 category: _aggregate(
                     [
@@ -144,7 +155,7 @@ def compare_runs(directories, output):
         sample_id = sample["id"]
         sort_values = []
         cells = []
-        for name, (directory, _, _, results, _) in zip(names, loaded):
+        for name, (directory, _, _, results, _) in zip(names, loaded, strict=True):
             row = results[sample_id]
             sort_values.extend(row.get(key) for key in keys)
             output_image = directory / row["image"] if row.get("image") else None
@@ -183,7 +194,11 @@ def compare_runs(directories, output):
             + "</tr>"
         )
     overview = []
-    bands = [("All", "overall"), ("Common successful edits", "common_success")]
+    bands = [
+        ("All", "overall"),
+        ("Common successful edits", "common_success"),
+        ("Common scored edits", "common_scored"),
+    ]
     for name, run_summary in summary["runs"].items():
         aggregates = [(label, run_summary[key]) for label, key in bands]
         aggregates += list(run_summary["by_category"].items())
@@ -221,6 +236,7 @@ def compare_runs(directories, output):
             dataset["type"],
             len(sample_list),
             len(paired),
+            len(scored),
             names,
             keys,
             "".join(overview),
@@ -233,7 +249,7 @@ def compare_runs(directories, output):
 
 
 def _page(
-    dataset, sample_count, paired_count, names, keys, overview, options, filters, rows
+    dataset, sample_count, paired_count, scored_count, names, keys, overview, options, filters, rows
 ):
     heading = html.escape(dataset)
     columns = "".join(f"<th>{html.escape(name)}</th>" for name in names)
@@ -248,7 +264,7 @@ th {{ background: #eef2f5; }} img {{ display: block; width: min(100%, 280px); he
 dt {{ float: left; clear: left; margin-right: .5em; }} dd {{ margin-left: 0; }}
 label {{ display: inline-block; margin: .5em .75em .5em 0; }} p {{ overflow-wrap: anywhere; }}
 </style></head><body>
-<h1>{heading}</h1><p>{sample_count} samples · {paired_count} common successful edits</p>
+<h1>{heading}</h1><p>{sample_count} samples · {paired_count} common successful edits · {scored_count} common scored edits</p>
 <p><a href="samples.csv">Per-sample CSV</a> · <a href="summary.json">Run metadata and summary</a></p>
 <details><summary>Summary by method, coverage, and category</summary><div class="scroll">
 <table><thead><tr><th>Method</th><th>Group</th><th>Expected</th><th>Status</th>{summaries}</tr></thead>

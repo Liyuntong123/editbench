@@ -4,6 +4,8 @@ import subprocess
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from .datasets import digest, file_digest
+
 
 def write_json(path, value):
     write_text(
@@ -33,6 +35,15 @@ def _atomic(path, write):
             temporary.unlink(missing_ok=True)
 
 
+def tree_digest(path):
+    root = Path(path)
+    files = {
+        file.relative_to(root).as_posix(): file_digest(file)
+        for file in sorted(root.rglob("*.py"))
+    }
+    return digest(files)
+
+
 def git_state(path):
     if not path or not (Path(path) / ".git").exists():
         return None
@@ -51,4 +62,5 @@ def git_state(path):
         "tracked_changes": changes.stdout.splitlines()
         if changes.returncode == 0
         else None,
+        "content_sha256": tree_digest(path),
     }

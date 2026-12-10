@@ -12,6 +12,7 @@ One Python API, one CLI, and one interactive lab for running, scoring, and compa
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Status: Research Preview](https://img.shields.io/badge/Status-Research%20Preview-f59e0b?style=for-the-badge)](#project-status)
 [![GitHub stars](https://img.shields.io/github/stars/Liyuntong123/editbench?style=for-the-badge)](https://github.com/Liyuntong123/editbench/stargazers)
+[![Tests](https://github.com/Liyuntong123/editbench/actions/workflows/tests.yml/badge.svg)](https://github.com/Liyuntong123/editbench/actions/workflows/tests.yml)
 
 [Quick start](#-quick-start) · [Methods](#-supported-methods) · [Web lab](#-interactive-lab) · [Plugin API](#-add-a-method) · [Roadmap](#project-status)
 
@@ -176,7 +177,7 @@ editbench compare \
   --output runs/pie-bench-baselines/report
 ```
 
-Each report includes overall coverage, the common successful subset, per-category summaries, per-sample CSV rows, source images, prompts, edited outputs, and metric errors.
+Each report includes overall coverage, the common successful subset, the common scored subset, per-category summaries, per-sample CSV rows, source images, prompts, edited outputs, and metric errors.
 
 ## 🖥️ Interactive lab
 
@@ -258,6 +259,7 @@ Repeating the same command resumes failed or unfinished samples and reuses valid
 - Record the exact seed policy, precision, resolution, input conditions, and offload strategy.
 - Keep failures in the denominator; never silently drop unsupported samples.
 - Compare methods on the common scored subset as well as the full expected set.
+- Source fingerprints cover the full framework tree, plugin entry module, and upstream Python content.
 - Preserve `run.json`, `runtime.json`, `samples.json`, `records/`, and `scores.json` with released results.
 - Treat timing comparisons as configuration-specific, especially when CPU offload differs.
 
@@ -272,8 +274,20 @@ Repeating the same command resumes failed or unfinished samples and reuses valid
 - [x] PIE-Bench++ batch inference and sample selection
 - [ ] Public full-size, three-method PIE-Bench result release
 - [ ] PIE-Bench++ multi-object / multi-attribute scoring
-- [ ] Automated regression suite and CI
+- [x] Automated regression suite and CI
 - [ ] Controlled same-checkpoint benchmark presets
+
+## 🧰 Development
+
+The project keeps a deliberately small CPU-only development loop:
+
+```bash
+python -m pip install -e '.[dev]'
+ruff check .
+pytest
+```
+
+Tests cover configuration, dataset normalization, source fingerprints, corrupt-record recovery, score caching, report semantics, and an end-to-end Identity benchmark.
 
 ## 🤝 Contributing
 
