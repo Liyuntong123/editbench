@@ -203,9 +203,6 @@ def build_lab(configs, examples=(), dataset_roots=None):
         conditions = {key: sample[key] for key in ("mask", "instruction", "aspects") if key in sample}
         return (*example_inputs(sample), conditions, None, EMPTY_RESULT)
 
-    def choose_example(event: gr.SelectData):
-        return (*sample_inputs(examples[event.index]), gr.update(value=None))
-
     def load_dataset(kind, directory):
         if kind not in DATASET_LABELS:
             raise gr.Error("Choose a benchmark dataset.")
@@ -385,25 +382,58 @@ def build_lab(configs, examples=(), dataset_roots=None):
         if examples:
             with gr.Column(elem_id="examples", elem_classes="lab-card"):
                 gr.Markdown("## PIE-Bench examples")
-                gallery = gr.Gallery(
-                    [(sample["image"], sample.get("instruction") or sample["target_prompt"])
-                     for sample in examples],
-                    label="Load a sample",
-                    show_label=False,
-                    columns=min(len(examples), 3),
-                    rows=2,
-                    height=720,
-                    object_fit="contain",
-                    allow_preview=False,
-                    interactive=False,
-                    elem_id="examples-gallery",
+                gr.HTML(
+                    '<div class="example-head">'
+                    '<span>Source Image</span><span>Source Prompt</span>'
+                    '<span>Target Prompt</span><span></span></div>'
                 )
-            gallery.select(
-                choose_example,
-                outputs=inputs_from_sample + [sample_picker],
-                queue=False,
-                api_visibility="private",
-            )
+                for index, sample in enumerate(examples):
+                    source_image, source_prompt, target_prompt, _ = example_inputs(sample)
+                    with gr.Row(
+                        elem_id=f"example-row-{index}",
+                        elem_classes="example-row",
+                        equal_height=False,
+                    ):
+                        gr.Image(
+                            value=source_image,
+                            show_label=False,
+                            interactive=False,
+                            buttons=[],
+                            height=84,
+                            width=96,
+                            min_width=0,
+                            elem_classes="example-image",
+                        )
+                        gr.Textbox(
+                            value=source_prompt,
+                            show_label=False,
+                            interactive=False,
+                            lines=2,
+                            max_lines=3,
+                            min_width=0,
+                            elem_classes="example-prompt",
+                        )
+                        gr.Textbox(
+                            value=target_prompt,
+                            show_label=False,
+                            interactive=False,
+                            lines=2,
+                            max_lines=3,
+                            min_width=0,
+                            elem_classes="example-prompt",
+                        )
+                        load_example = gr.Button(
+                            "Load",
+                            variant="secondary",
+                            min_width=72,
+                            elem_classes="example-load",
+                        )
+                        load_example.click(
+                            lambda sample=sample: (*sample_inputs(sample), gr.update(value=None)),
+                            outputs=inputs_from_sample + [sample_picker],
+                            queue=False,
+                            api_visibility="private",
+                        )
 
         model_settings = [seed, active_preset]
         method.change(

@@ -64,14 +64,69 @@ CSS = """
 #run-details details { margin: 12px 0 0; }
 #run-details summary { cursor: pointer; font-size: .87rem; font-weight: 650; }
 #run-details code { font-variant-numeric: tabular-nums; }
-#examples { gap: 12px; }
+#examples { gap: 10px; }
 #examples h2 { margin: 0; font-size: 18px; letter-spacing: -.023em; }
-#examples-gallery { border-radius: 10px; overflow: hidden; background: var(--background-fill-secondary); }
-#examples-gallery .caption-label { font-size: 13px; padding: 8px 10px; }
-@media (max-width: 1100px) {
-    #examples-gallery, #examples-gallery .grid-wrap { height: auto !important; min-height: 260px; }
-    #examples-gallery .grid-container { --grid-cols: 3 !important; --grid-rows: 2 !important; }
+#examples .example-head {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr) 72px;
+    gap: 14px;
+    align-items: center;
 }
+#examples .example-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 72px;
+    gap: 14px;
+    align-items: center;
+}
+#examples .example-row > .form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    width: 100% !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+#examples .example-head {
+    padding: 0 4px 7px;
+    color: var(--body-text-color-subdued);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+#examples .example-row {
+    padding: 10px 4px;
+    border-top: 1px solid var(--border-color-primary);
+}
+#examples .example-row:hover { background: var(--background-fill-secondary); }
+#examples .example-image {
+    width: 96px !important;
+    min-width: 96px !important;
+    height: 84px !important;
+}
+#examples .example-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: 8px;
+}
+#examples .example-prompt { width: 100% !important; min-width: 0 !important; }
+#examples .example-prompt .form {
+    width: 100% !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+#examples .example-prompt textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 5px 7px !important;
+    resize: none !important;
+}
+#examples .example-load { min-height: 36px; }
 @media (max-width: 920px) {
     #workspace { grid-template-columns: minmax(0, 1fr); }
 }
@@ -82,7 +137,18 @@ CSS = """
     #source-and-prompts { flex-direction: column; }
     #source-preview, #source-and-prompts > .form { width: 100%; }
     .field-row > .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #examples-gallery .grid-container { --grid-cols: 2 !important; --grid-rows: 3 !important; }
+}
+@media (max-width: 720px) {
+    #examples .example-head { display: none; }
+    #examples .example-row {
+        grid-template-columns: 84px minmax(0, 1fr) 64px;
+        gap: 10px;
+    }
+    #examples .example-row > .form { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    #examples .example-row > :nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+    #examples .example-row > :nth-child(2) { grid-column: 2; grid-row: 1; }
+    #examples .example-row > :nth-child(3) { grid-column: 3; grid-row: 1 / span 2; }
+    #examples .example-image { width: 84px !important; min-width: 84px !important; }
 }
 @media (max-width: 520px) {
     .field-row > .form { grid-template-columns: minmax(0, 1fr); }
