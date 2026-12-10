@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="docs/assets/editbench-banner.svg" alt="EditBench — reproducible benchmarking for training-free image editing" width="100%" />
+<img src="docs/assets/editbench-logo.jpeg" alt="EditBench logo" width="88" />
 
 # EditBench
 
 **A reproducible workbench for training-free, text-guided image editing.**
 
 One Python API, one CLI, and one interactive lab for running, scoring, and comparing editing methods — without losing the thread between an input image and its final metric.
+
+<img src="docs/assets/editbench-banner.jpeg" alt="EditBench — reproducible benchmarking for training-free image editing" width="100%" />
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)

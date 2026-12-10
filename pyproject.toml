@@ -37,6 +37,9 @@ editbench-web = "editbench.web:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+editbench = ["web/assets/*.jpeg"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"

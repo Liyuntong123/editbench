@@ -27,6 +27,7 @@ MODEL_LABELS = {
 }
 DATASET_LABELS = {"pie-bench": "PIE-Bench", "pie-bench-pp": "PIE-Bench++"}
 DATASET_ENV = {"pie-bench": "PIE_BENCH_ROOT", "pie-bench-pp": "PIE_BENCH_PP_ROOT"}
+WEB_ASSETS = Path(__file__).resolve().parent / "assets"
 EMPTY_RESULT = "<p>Run an edit to see its steps, inference time, and memory use.</p>"
 
 
@@ -245,11 +246,32 @@ def build_lab(configs, examples=(), dataset_roots=None):
         title="EditBench Lab", analytics_enabled=False, delete_cache=(3600, 86400)
     ) as lab:
         examples_link = '<a href="#examples">Browse examples ↓</a>' if examples else ""
-        gr.HTML(
-            '<header id="lab-header"><div><h1>EditBench Lab</h1>'
-            '<p>Training-free image editing</p></div>'
-            f'{examples_link}</header>'
+        gr.Image(
+            value=str(WEB_ASSETS / "editbench-banner.jpeg"),
+            show_label=False,
+            interactive=False,
+            buttons=[],
+            container=False,
+            height=360,
+            width="100%",
+            elem_id="hero-banner",
         )
+        with gr.Row(elem_id="lab-header"):
+            gr.Image(
+                value=str(WEB_ASSETS / "editbench-logo.jpeg"),
+                show_label=False,
+                interactive=False,
+                buttons=[],
+                container=False,
+                height=56,
+                width=56,
+                elem_classes="brand-logo",
+            )
+            gr.HTML(
+                '<div class="brand-copy"><h1>EditBench Lab</h1>'
+                '<p>Training-free image editing</p></div>'
+            )
+            gr.HTML(examples_link, elem_classes="examples-link")
         with gr.Row(elem_id="edit-selectors"):
             method = gr.Dropdown(
                 choices=[(METHOD_LABELS.get(name, name), name) for name in presets_by_method],

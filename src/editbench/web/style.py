@@ -11,12 +11,44 @@ CSS = """
     margin: 0 !important;
     padding: 0 !important;
 }
-#lab-header { display: flex; align-items: flex-end; justify-content: space-between;
-    gap: 16px; padding: 2px 0 11px; border-bottom: 1px solid var(--border-color-primary); }
-#lab-header h1 { margin: 0; font-size: clamp(31px, 3.6vw, 44px);
+#hero-banner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 14px !important;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--background-fill-secondary);
+}
+#hero-banner .image-frame {
+    width: 100% !important;
+    height: 360px !important;
+}
+#hero-banner img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+}
+#lab-header { display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 2px 0 14px; border-bottom: 1px solid var(--border-color-primary); }
+#lab-header .brand-logo {
+    width: 56px !important;
+    min-width: 56px !important;
+    height: 56px !important;
+    border-radius: 14px;
+    overflow: hidden;
+}
+#lab-header .brand-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}
+#lab-header .brand-copy h1 { margin: 0; font-size: clamp(28px, 3.2vw, 40px);
     line-height: 1.05; font-weight: 750; letter-spacing: -.055em; }
-#lab-header p { margin: 8px 0 0; color: var(--body-text-color-subdued); }
+#lab-header p { margin: 6px 0 0; color: var(--body-text-color-subdued); }
 #lab-header a { color: var(--body-text-color); font-weight: 650; text-underline-offset: .28em; }
+#lab-header .examples-link { margin-left: auto; align-self: center; }
 #edit-selectors, #dataset-location { gap: 14px; }
 #dataset-location { align-items: flex-end; }
 #load-dataset { min-height: 40px; }
@@ -132,6 +164,9 @@ CSS = """
 }
 @media (max-width: 620px) {
     .gradio-container { padding-top: 12px !important; }
+    #hero-banner .image-frame, #hero-banner img { height: 190px !important; }
+    #lab-header { gap: 10px; }
+    #lab-header .examples-link { display: none; }
     .lab-card { padding: 12px; }
     #workspace, #source-and-prompts { gap: 12px; }
     #source-and-prompts { flex-direction: column; }
