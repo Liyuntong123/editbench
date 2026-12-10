@@ -1,0 +1,9 @@
+dataset:
+  type: pie-bench-pp
+  root: ${PIE_BENCH_PP_ROOT:-../data/PIE-Bench-plus-plus}
+methods:
+  - ../configs/identity.yaml
+  - ../configs/flowedit_sd3.yaml
+  - ../configs/infedit_lcm.yaml
+  - ../configs/chordedit_sd_turbo.yaml
+output: ../runs/pie-bench-pp-baselines

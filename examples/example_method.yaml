@@ -1,0 +1,7 @@
+method: example_invert
+name: example_invert
+plugin: example_method
+inversion: false
+per_image_optimization: false
+params:
+  amount: 0.25

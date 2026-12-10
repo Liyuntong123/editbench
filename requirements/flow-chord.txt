@@ -1,0 +1,9 @@
+torch>=2.5
+torchvision
+diffusers>=0.30
+transformers>=4.44
+accelerate>=0.34
+sentencepiece
+protobuf
+Pillow>=9
+PyYAML>=6

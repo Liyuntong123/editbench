@@ -1,0 +1,4 @@
+protocol: pie-official
+upstream: ${PIE_EVALUATOR_REPO:-../upstream/PnPInversion}
+clip_checkpoint: "${PIE_CLIP_MODEL:-}"
+device: cuda:0

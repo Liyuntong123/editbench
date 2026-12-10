@@ -1,0 +1,26 @@
+method: infedit
+name: infedit_lcm
+upstream: ${INFEDIT_REPO:-../upstream/InfEdit}
+python: "${INFEDIT_PYTHON:-}"
+backbone:
+  type: lcm
+  checkpoint: ${INFEDIT_MODEL:-SimianLuo/LCM_Dreamshaper_v7}
+device: cuda:0
+precision: fp16
+seed: 0
+inversion: false
+per_image_optimization: false
+conditions: [blend_words]
+params:
+  num_inference_steps: 12
+  width: 512
+  height: 512
+  strength: 1.0
+  guidance_s: 1.0
+  guidance_t: 2.3
+  cross_replace_steps: 0.7
+  self_replace_steps: 0.7
+  eta: 1.0
+  thresh_e: 0.55
+  thresh_m: 0.6
+  denoise: false

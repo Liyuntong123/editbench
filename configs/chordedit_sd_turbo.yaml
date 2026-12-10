@@ -1,0 +1,26 @@
+method: chordedit
+name: chordedit_sd_turbo
+upstream: ${CHORDEDIT_REPO:-../upstream/ChordEdit}
+python: "${CHORDEDIT_PYTHON:-}"
+backbone:
+  type: sd-turbo
+  checkpoint: ${CHORDEDIT_MODEL:-stabilityai/sd-turbo}
+device: cuda:0
+precision: fp32
+seed: 42
+inversion: false
+per_image_optimization: false
+conditions: []
+params:
+  image_size: 512
+  center_crop: true
+  use_attention_mask: false
+  use_safety_checker: false
+  edit:
+    noise_samples: 1
+    n_steps: 1
+    t_start: 0.90
+    t_end: 0.30
+    t_delta: 0.15
+    step_scale: 1.0
+    cleanup: true

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "editbench"
+version = "0.1.0"
+description = "Reproducible inference and evaluation for training-free image editing"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = ["Pillow>=9", "PyYAML>=6"]
+
+[project.urls]
+Homepage = "https://github.com/Liyuntong123/editbench"
+Repository = "https://github.com/Liyuntong123/editbench"
+Issues = "https://github.com/Liyuntong123/editbench/issues"
+
+[project.optional-dependencies]
+web = ["gradio>=6.18,<7"]
+
+[project.scripts]
+editbench = "editbench.cli:main"
+editbench-web = "editbench.web:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

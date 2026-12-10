@@ -1,0 +1,7 @@
+--- a/FlowEdit_utils.py
++++ b/FlowEdit_utils.py
+@@ -222,3 +222,3 @@
+ 
+-            prev_sample = prev_sample.to(noise_pred_tar.dtype)
++            prev_sample = prev_sample.to(Vt_tar.dtype)
+ 

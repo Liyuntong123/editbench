@@ -1,0 +1,21 @@
+method: flowedit
+name: flowedit_sd3
+upstream: ${FLOWEDIT_REPO:-../upstream/FlowEdit}
+python: "${FLOWEDIT_PYTHON:-}"
+backbone:
+  type: sd3
+  checkpoint: ${FLOWEDIT_MODEL:-stabilityai/stable-diffusion-3-medium-diffusers}
+device: cuda:0
+precision: fp16
+seed: 42
+inversion: false
+per_image_optimization: false
+conditions: []
+params:
+  T_steps: 50
+  n_avg: 1
+  n_min: 0
+  n_max: 33
+  src_guidance_scale: 3.5
+  tar_guidance_scale: 13.5
+  strip_prompt_brackets: true

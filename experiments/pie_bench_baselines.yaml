@@ -1,0 +1,14 @@
+dataset:
+  type: pie-bench
+  root: ${PIE_BENCH_ROOT:-../data/PIE-Bench}
+methods:
+  - ../configs/identity.yaml
+  - ../configs/flowedit_sd3.yaml
+  - ../configs/infedit_lcm.yaml
+  - ../configs/chordedit_sd_turbo.yaml
+evaluation:
+  protocol: pie-official
+  upstream: ${PIE_EVALUATOR_REPO:-../upstream/PnPInversion}
+  clip_checkpoint: "${PIE_CLIP_MODEL:-}"
+  device: cuda:0
+output: ../runs/pie-bench-baselines
